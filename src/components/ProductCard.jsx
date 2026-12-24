@@ -42,7 +42,7 @@ const ProductCard = ({ imageUrl = "https://dummyimage.com/600x400/000/fff", name
             return data.orderId;
         } catch (error) {
             toast({
-                variant: "descructive",
+                variant: "destructive",
                 title: "Error Creating Order",
                 description: error.message,
             })
@@ -91,7 +91,6 @@ const ProductCard = ({ imageUrl = "https://dummyimage.com/600x400/000/fff", name
                 },
                 prefill: {
                     name: username,
-                    email: "test@test.com",
                 },
                 theme: {
                     color: '#3399cc',
@@ -104,7 +103,7 @@ const ProductCard = ({ imageUrl = "https://dummyimage.com/600x400/000/fff", name
             rzp1.open();
         } catch (error) {
             toast({
-                variant: "descructive",
+                variant: "destructive",
                 title: "Error Processing Payment",
                 description: error.message,
             })

@@ -1,27 +1,22 @@
-"use client";
-import Category from '@/components/Category'
-import ProductCard from '@/components/ProductCard';
-import { AppContext } from '@/context/AppContext';
+import React, { Suspense } from "react";
+import CatalogBrowser from "@/components/CatalogBrowser";
 
-import { useContext, useState } from 'react'
+export const metadata = {
+  title: "Buy Pre-Owned & New Items",
+  description:
+    "Shop verified peer-to-peer items for sale with 48-hour escrow inspection on Rent App.",
+};
 
-const BuyPage = () => {
-
-    const { allProducts } = useContext(AppContext)
-    const [products, setProducts] = useState(allProducts?.filter((product) => product.type === 'sell'))
-
-    return (
-        <div>
-            <Category />
-            <div className="container mx-auto px-4 ">
-                <h1 className="text-2xl font-bold text-gray-400 text-center my-16">What would you like to Buy?</h1>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-10 mx-auto  md:w-[60vw]">
-                    {products?.map((product) => (
-                        <ProductCard key={product.imageUrl} imageUrl={product.imageUrl} name={product.name} price={product.price} btnText='Buy Now' />
-                    ))}
-                </div>
-            </div>
-        </div>)
+export default function BuyPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="max-w-7xl mx-auto px-4 py-12 text-center text-sm text-muted-foreground">
+          Loading marketplace...
+        </div>
+      }
+    >
+      <CatalogBrowser defaultTransactionType="sell" />
+    </Suspense>
+  );
 }
-
-export default BuyPage
