@@ -1,15 +1,11 @@
-"use client"
-import Category from '@/components/Category'
-import SellForm from '@/components/SellForm'
-import React from 'react'
+import SellForm from "@/components/SellForm";
 
-const SellPage = () => {
-    return (
-        <div className='my-20'>
-            <h3 className='my-10 mx-auto text-3xl font-bold text-center text-primary'>Add Product To Sell</h3>
-            <SellForm />
-        </div>
-    )
+export const metadata = {
+  title: "List an Item (Sell, Rent & Swap)",
+  description:
+    "Use Rent App's guided 5-step wizard to rent out, sell, or swap items safely nearby.",
+};
+
+export default function SellPage() {
+  return <SellForm />;
 }
-
-export default SellPage
