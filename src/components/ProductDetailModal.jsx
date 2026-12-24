@@ -29,6 +29,7 @@ import {
   formatCurrency,
   sanitizeText,
 } from "@/lib/security";
+import { buildProductSchema } from "@/config/seo";
 import SafeImage from "./ui/SafeImage";
 
 function defaultDates(minDays = 1) {
@@ -79,6 +80,37 @@ const ProductDetailModal = ({ item, onClose }) => {
       document.body.style.overflow = prevOverflow;
     };
   }, [lightboxOpen, onClose]);
+
+  // Dynamically inject Product JSON-LD and page title, cleaning up on close
+  useEffect(() => {
+    if (!item) return undefined;
+    const prevTitle = document.title;
+    const schema = buildProductSchema(item);
+    const scriptId = "rentapp-dynamic-product-jsonld";
+    document.getElementById(scriptId)?.remove();
+
+    if (schema) {
+      const script = document.createElement("script");
+      script.id = scriptId;
+      script.type = "application/ld+json";
+      script.textContent = JSON.stringify(schema).replace(/</g, "\\u003c");
+      document.head.appendChild(script);
+    }
+
+    const priceSnippet = item.ratePerDay
+      ? `${formatCurrency(item.ratePerDay)}/day`
+      : item.salePrice
+      ? formatCurrency(item.salePrice)
+      : "";
+    document.title = priceSnippet
+      ? `${item.title} (${priceSnippet}) | RentApp`
+      : `${item.title} | RentApp`;
+
+    return () => {
+      document.getElementById(scriptId)?.remove();
+      document.title = prevTitle;
+    };
+  }, [item]);
 
   const images =
     item && Array.isArray(item.images) && item.images.length > 0

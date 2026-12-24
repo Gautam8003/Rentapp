@@ -112,7 +112,7 @@ const ProductCard = ({ imageUrl = "https://dummyimage.com/600x400/000/fff", name
 
     return (
         <Card key={imageUrl} className="w-fit mx-auto sm:mx-0 ">
-            <img src={imageUrl} alt={name} className="w-[20rem] h-56 object-cover rounded-lg " />
+            <img src={imageUrl} alt={name} width={320} height={224} loading="lazy" decoding="async" className="w-[20rem] h-56 object-cover rounded-lg " />
             <CardContent className="p-4 flex justify-between items-center">
                 <div >
                     <CardTitle >{name}</CardTitle>

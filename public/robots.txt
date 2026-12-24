@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /dashboard
+Disallow: /settings
+Disallow: /messages
+Disallow: /swaps
+Disallow: /login
+Disallow: /auth
+Disallow: /checkout
+Disallow: /drafts
+
+Sitemap: https://rent-app-lovat.vercel.app/sitemap.xml

@@ -130,15 +130,15 @@ const HomeSections = () => {
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-foreground leading-[1.1]">
-              Rent, Buy, Sell &amp; Swap{" "}
+              The Local Rental Marketplace to{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-royal to-exchange">
-                Safely Nearby
+                Rent, Buy &amp; Exchange
               </span>
             </h1>
 
             <p className="mt-6 text-base sm:text-lg lg:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              Borrow tools, gear, or outfits nearby. Sell or exchange what you
-              don&apos;t need. Verified, Secure Peer-to-Peer.
+              Rent equipment, tools, or outfits nearby. Buy used products, sell
+              what you don&apos;t need, and exchange goods safely peer-to-peer.
             </p>
 
             {/* Dual-Path Primary CTAs */}
@@ -203,7 +203,7 @@ const HomeSections = () => {
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5">
-          {CATEGORIES.map((cat) => (
+          {CATEGORIES.map((cat, idx) => (
             <Link
               key={cat.id}
               href={`/rent?category=${encodeURIComponent(cat.id)}`}
@@ -213,6 +213,7 @@ const HomeSections = () => {
                 src={cat.image}
                 alt={cat.name}
                 category={cat.id}
+                loading={idx < 2 ? "eager" : "lazy"}
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
               <div

@@ -19,6 +19,8 @@ const SafeImage = ({
   className = "",
   category = "",
   loading = "lazy",
+  width,
+  height,
 }) => {
   const [failed, setFailed] = useState(false);
 
@@ -30,7 +32,7 @@ const SafeImage = ({
         role="img"
         aria-label={alt}
       >
-        <FiPackage className="w-8 h-8 mb-2 opacity-85" />
+        <FiPackage className="w-8 h-8 mb-2 opacity-85" aria-hidden="true" />
         <span className="text-xs font-medium line-clamp-2 max-w-[180px] opacity-90">{alt}</span>
       </div>
     );
@@ -40,7 +42,11 @@ const SafeImage = ({
     <img
       src={src}
       alt={alt}
+      width={width}
+      height={height}
       loading={loading}
+      decoding="async"
+      fetchPriority={loading === "eager" ? "high" : undefined}
       onError={() => setFailed(true)}
       className={className}
     />

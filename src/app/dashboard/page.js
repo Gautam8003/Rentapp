@@ -1,11 +1,14 @@
 import React, { Suspense } from "react";
 import UserDashboard from "@/components/UserDashboard";
+import { buildMetadata } from "@/config/seo";
 
-export const metadata = {
-  title: "Dashboard",
+export const metadata = buildMetadata({
+  title: "Account Dashboard",
   description:
-    "Manage your Rent App listings, orders, escrow deposits, and privacy settings.",
-};
+    "Manage your RentApp listings, orders, escrow deposits, and privacy settings.",
+  path: "/dashboard",
+  noIndex: true,
+});
 
 export default function DashboardPage() {
   return (

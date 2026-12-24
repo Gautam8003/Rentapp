@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { FiArrowLeft, FiShield } from "react-icons/fi";
 import { INFO_PAGES } from "@/data/marketplaceData";
 import { Button } from "@/components/ui/button";
+import JsonLdScript from "@/components/JsonLdScript";
+import { buildBreadcrumbSchema, buildMetadata } from "@/config/seo";
 
 export function generateStaticParams() {
   return Object.keys(INFO_PAGES).map((slug) => ({ slug }));
@@ -11,19 +13,26 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }) {
   const page = INFO_PAGES[params.slug];
-  if (!page) return { title: "Information" };
-  return {
+  if (!page) return { title: "Information", robots: { index: false, follow: false } };
+  return buildMetadata({
     title: page.title,
     description: page.subtitle,
-  };
+    path: `/info/${params.slug}`,
+  });
 }
 
 export default function InfoPage({ params }) {
   const page = INFO_PAGES[params.slug];
   if (!page) notFound();
 
+  const breadcrumb = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: page.title, path: `/info/${params.slug}` },
+  ]);
+
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <JsonLdScript id={`schema-breadcrumb-info-${params.slug}`} data={breadcrumb} />
       <Link
         href="/"
         className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline mb-6"
