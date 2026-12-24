@@ -1,12 +1,22 @@
-import Category from '@/components/Category'
-import React from 'react'
+import React, { Suspense } from "react";
+import ExchangeHub from "@/components/ExchangeHub";
 
-const ExchangePage = () => {
-    return (
-        <div className='flex h-[80vh]  justify-center items-center'>
-            <h1 className='text-primary font-bold text-xl sm:text-2xl md:text-3xl'>Site Under Development..</h1>
+export const metadata = {
+  title: "Exchange Hub — Peer-to-Peer Swaps",
+  description:
+    "Trade and swap items directly with verified neighbors on Rent App, with optional escrow-backed cash adjustments.",
+};
+
+export default function ExchangePage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="max-w-7xl mx-auto px-4 py-12 text-center text-sm text-muted-foreground">
+          Loading Exchange Hub...
         </div>
-    )
+      }
+    >
+      <ExchangeHub />
+    </Suspense>
+  );
 }
-
-export default ExchangePage
