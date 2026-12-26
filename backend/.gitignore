@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Environment variables (never commit real secrets)
+.env
+.env.*
+!.env.example
+
+# Generated Prisma Client (regenerated during build/deploy)
+generated/
+
+# Logs & OS files
+*.log
+.DS_Store

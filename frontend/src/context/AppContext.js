@@ -10,6 +10,7 @@ import {
   SEED_NOTIFICATIONS,
 } from "@/data/marketplaceData";
 import { readStorage, writeStorage } from "@/lib/security";
+import { fetchListingsWithFallback, isApiConfigured } from "@/lib/api";
 
 export const AppContext = createContext();
 
@@ -90,6 +91,20 @@ export const AppProvider = ({ children }) => {
   const [exchangeProposals, setExchangeProposals] = useState(SEED_EXCHANGE_PROPOSALS);
   const [notifications, setNotifications] = useState(SEED_NOTIFICATIONS);
   const [messages, setMessages] = useState({});
+  const [apiListings, setApiListings] = useState([]);
+
+  useEffect(() => {
+    if (!isApiConfigured()) return undefined;
+    let active = true;
+    fetchListingsWithFallback({}, []).then(({ items, source }) => {
+      if (active && source === "api" && items.length > 0) {
+        setApiListings(items);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     setWishlist(readStorage(STORAGE_KEYS.wishlist, ["ra-101", "ra-105"]));
@@ -157,14 +172,14 @@ export const AppProvider = ({ children }) => {
 
     const seen = new Set();
     const merged = [];
-    for (const item of [...activeUserListings, ...normalizedRemote, ...SEED_LISTINGS]) {
+    for (const item of [...activeUserListings, ...apiListings, ...normalizedRemote, ...SEED_LISTINGS]) {
       if (!seen.has(item.id)) {
         seen.add(item.id);
         merged.push(item);
       }
     }
     return merged;
-  }, [userListings, allProducts]);
+  }, [userListings, apiListings, allProducts]);
 
   const toggleWishlist = useCallback((id) => {
     setWishlist((prev) =>
